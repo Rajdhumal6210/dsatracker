@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Practice Tracker</title>
+  <meta name="description" content="Track your DSA problem solving practice - log problems by platform, difficulty and topic." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <header>
+      <h1>DSA Practice Tracker</h1>
+      <p class="subtitle">Keep track of the problems you solve.</p>
+    </header>
+
+    <!-- ── Stats Bar ──────────────────────────────────────────── -->
+    <section id="stats">
+      <div class="stat-box">
+        <span class="stat-label">Total Solved</span>
+        <span class="stat-value" id="stat-total">0</span>
+      </div>
+      <div class="stat-box easy">
+        <span class="stat-label">Easy</span>
+        <span class="stat-value" id="stat-easy">0</span>
+      </div>
+      <div class="stat-box medium">
+        <span class="stat-label">Medium</span>
+        <span class="stat-value" id="stat-medium">0</span>
+      </div>
+      <div class="stat-box hard">
+        <span class="stat-label">Hard</span>
+        <span class="stat-value" id="stat-hard">0</span>
+      </div>
+    </section>
+
+    <!-- ── Add Problem Form ───────────────────────────────────── -->
+    <section id="form-section">
+      <h2>Add a Problem</h2>
+      <form id="problem-form">
+
+        <div class="form-row">
+          <label for="title">Problem Title *</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="e.g. Two Sum"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="platform">Platform *</label>
+          <select id="platform" name="platform" required>
+            <option value="">-- Select Platform --</option>
+            <option value="LeetCode">LeetCode</option>
+            <option value="CodeChef">CodeChef</option>
+            <option value="HackerRank">HackerRank</option>
+            <option value="Codeforces">Codeforces</option>
+            <option value="GeeksForGeeks">GeeksForGeeks</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="difficulty">Difficulty *</label>
+          <select id="difficulty" name="difficulty" required>
+            <option value="">-- Select Difficulty --</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="topic">Topic *</label>
+          <select id="topic" name="topic" required>
+            <option value="">-- Select Topic --</option>
+            <option value="Arrays">Arrays</option>
+            <option value="Strings">Strings</option>
+            <option value="Linked List">Linked List</option>
+            <option value="Stack & Queue">Stack & Queue</option>
+            <option value="Trees">Trees</option>
+            <option value="Graphs">Graphs</option>
+            <option value="Dynamic Programming">Dynamic Programming</option>
+            <option value="Recursion & Backtracking">Recursion & Backtracking</option>
+            <option value="Greedy">Greedy</option>
+            <option value="Binary Search">Binary Search</option>
+            <option value="Hashing">Hashing</option>
+            <option value="Sorting">Sorting</option>
+            <option value="Heap / Priority Queue">Heap / Priority Queue</option>
+            <option value="Trie">Trie</option>
+            <option value="Math">Math</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="link">Problem Link <span style="font-weight:normal;color:#777;">(optional)</span></label>
+          <input
+            type="url"
+            id="link"
+            name="link"
+            placeholder="https://leetcode.com/problems/..."
+          />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="add-btn">Add Problem</button>
+          <button type="button" id="clear-form-btn">Clear</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ── Filter / Search ───────────────────────────────────── -->
+    <section id="filter-section">
+      <h2>Problems Log</h2>
+      <div class="filter-row">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search by title..."
+        />
+        <select id="filter-difficulty">
+          <option value="">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+        <select id="filter-topic">
+          <option value="">All Topics</option>
+          <option value="Arrays">Arrays</option>
+          <option value="Strings">Strings</option>
+          <option value="Linked List">Linked List</option>
+          <option value="Stack & Queue">Stack & Queue</option>
+          <option value="Trees">Trees</option>
+          <option value="Graphs">Graphs</option>
+          <option value="Dynamic Programming">Dynamic Programming</option>
+          <option value="Recursion & Backtracking">Recursion & Backtracking</option>
+          <option value="Greedy">Greedy</option>
+          <option value="Binary Search">Binary Search</option>
+          <option value="Hashing">Hashing</option>
+          <option value="Sorting">Sorting</option>
+          <option value="Heap / Priority Queue">Heap / Priority Queue</option>
+          <option value="Trie">Trie</option>
+          <option value="Math">Math</option>
+          <option value="Other">Other</option>
+        </select>
+        <label class="revisit-filter-label">
+          <input type="checkbox" id="filter-revisit" />
+          Revisit only
+        </label>
+      </div>
+    </section>
+
+    <!-- ── Problems Table ─────────────────────────────────────── -->
+    <section id="table-section">
+      <table id="problems-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Platform</th>
+            <th>Difficulty</th>
+            <th>Topic</th>
+            <th>Link</th>
+            <th>Revisit</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="problems-body">
+          <!-- Rows injected by script.js -->
+        </tbody>
+      </table>
+      <p id="empty-msg" class="empty-msg">No problems added yet. Add one above!</p>
+    </section>
+
+  </div><!-- /#app -->
+
+  <script src="script.js"></script>
+</body>
+</html>
