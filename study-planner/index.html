@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Planner – Dashboard</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Our main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== WRAPPER: holds sidebar + main content ===== -->
+  <div class="wrapper">
+
+    <!-- ===================== LEFT SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Logo / Brand -->
+      <div class="sidebar-brand">
+        <div class="brand-icon">📚</div>
+        <span class="brand-name">Study Planner</span>
+      </div>
+
+      <!-- Nav Menu -->
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" data-page="dashboard" onclick="showPage('dashboard', this)">
+              <span class="nav-icon">🏠</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-page="tasks" onclick="showPage('tasks', this)">
+              <span class="nav-icon">✅</span>
+              <span>Tasks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-page="timer" onclick="showPage('timer', this)">
+              <span class="nav-icon">⏱️</span>
+              <span>Timer</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-page="progress" onclick="showPage('progress', this)">
+              <span class="nav-icon">📊</span>
+              <span>Progress</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-page="settings" onclick="showPage('settings', this)">
+              <span class="nav-icon">⚙️</span>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer Card -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-emoji">🎯</div>
+        <p class="sidebar-card-title">Stay Focused!</p>
+        <p class="sidebar-card-text">Complete your daily tasks and build great habits.</p>
+      </div>
+
+    </aside>
+    <!-- END SIDEBAR -->
+
+
+    <!-- ===================== RIGHT: HEADER + PAGES ===================== -->
+    <div class="main-container">
+
+      <!-- TOP HEADER -->
+      <header class="top-header">
+        <!-- Page Title (changes per section) -->
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+
+        <!-- Search Bar (UI only) -->
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search subjects, topics..." id="searchInput" />
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+          <div class="notification-bell">🔔</div>
+          <div class="avatar">👤</div>
+          <div class="profile-info">
+            <span class="profile-name">Alex Student</span>
+            <span class="profile-role">2nd Year</span>
+          </div>
+        </div>
+      </header>
+      <!-- END TOP HEADER -->
+
+
+      <!-- ===================== PAGES ===================== -->
+
+      <!-- ~~~ PAGE: DASHBOARD ~~~ -->
+      <section class="page active" id="page-dashboard">
+        <div class="dashboard-grid">
+
+          <!-- Left / Center Column -->
+          <div class="dashboard-main">
+
+            <!-- Today's Tasks Cards -->
+            <div class="section-header">
+              <h2 class="section-title">Today's Tasks</h2>
+              <button class="btn-add" onclick="openAddModal()">+ Add Task</button>
+            </div>
+
+            <!-- Task cards container (populated by JS) -->
+            <div class="today-cards" id="todayCards">
+              <!-- Cards injected by JS -->
+            </div>
+
+            <!-- My Tasks List (Table) -->
+            <div class="section-header" style="margin-top: 32px;">
+              <h2 class="section-title">My Task List</h2>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="task-table" id="taskTable">
+                <thead>
+                  <tr>
+                    <th>Done</th>
+                    <th>Subject</th>
+                    <th>Topic</th>
+                    <th>Date</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="taskTableBody">
+                  <!-- Rows injected by JS -->
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+          <!-- End Left/Center Column -->
+
+
+          <!-- Right Panel -->
+          <div class="dashboard-right">
+
+            <!-- Mini Calendar -->
+            <div class="widget-card">
+              <h3 class="widget-title">📅 Calendar</h3>
+              <div class="mini-calendar" id="miniCalendar">
+                <!-- Generated by JS -->
+              </div>
+            </div>
+
+            <!-- Study Progress widget -->
+            <div class="widget-card">
+              <h3 class="widget-title">📊 Study Progress</h3>
+              <div class="progress-widgets" id="progressWidgets">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+          </div>
+          <!-- End Right Panel -->
+
+        </div>
+      </section>
+      <!-- END DASHBOARD PAGE -->
+
+
+      <!-- ~~~ PAGE: TASKS ~~~ -->
+      <section class="page" id="page-tasks">
+        <div class="section-header">
+          <h2 class="section-title">All Tasks</h2>
+          <button class="btn-add" onclick="openAddModal()">+ Add Task</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="task-table" id="taskTableFull">
+            <thead>
+              <tr>
+                <th>Done</th>
+                <th>Subject</th>
+                <th>Topic</th>
+                <th>Date</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBodyFull">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- END TASKS PAGE -->
+
+
+      <!-- ~~~ PAGE: TIMER ~~~ -->
+      <section class="page" id="page-timer">
+        <div class="timer-container">
+          <div class="timer-card">
+            <h2>⏱️ Pomodoro Timer</h2>
+            <p class="timer-subtitle">25 minutes of focused study</p>
+
+            <!-- Timer Display -->
+            <div class="timer-display" id="timerDisplay">25:00</div>
+
+            <!-- Control Buttons -->
+            <div class="timer-controls">
+              <button class="btn-timer btn-start" id="startBtn" onclick="startTimer()">▶ Start</button>
+              <button class="btn-timer btn-pause" id="pauseBtn" onclick="pauseTimer()" disabled>⏸ Pause</button>
+              <button class="btn-timer btn-reset" onclick="resetTimer()">🔄 Reset</button>
+            </div>
+
+            <p class="timer-tip">💡 Tip: Take a 5-min break after each session!</p>
+          </div>
+        </div>
+      </section>
+      <!-- END TIMER PAGE -->
+
+
+      <!-- ~~~ PAGE: PROGRESS ~~~ -->
+      <section class="page" id="page-progress">
+        <div class="progress-page">
+
+          <!-- Stats Cards -->
+          <div class="stats-row" id="statsRow">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Overall progress bar -->
+          <div class="widget-card" style="margin-top: 24px;">
+            <h3 class="widget-title">Overall Completion</h3>
+            <div class="big-progress-bar">
+              <div class="big-progress-fill" id="bigProgressFill"></div>
+            </div>
+            <p id="bigProgressLabel" style="text-align:center; margin-top:8px; color:#7c5cbf; font-weight:600;"></p>
+          </div>
+
+          <!-- Subject breakdown -->
+          <div class="widget-card" style="margin-top: 24px;">
+            <h3 class="widget-title">Subject Breakdown</h3>
+            <div id="subjectBreakdown">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+      <!-- END PROGRESS PAGE -->
+
+
+      <!-- ~~~ PAGE: SETTINGS ~~~ -->
+      <section class="page" id="page-settings">
+        <div class="settings-container">
+          <div class="settings-card">
+            <h2>⚙️ Settings</h2>
+            <p class="settings-sub">Customize your Study Planner</p>
+
+            <!-- Profile Name -->
+            <div class="settings-group">
+              <label class="settings-label">Your Name</label>
+              <input type="text" class="settings-input" id="settingsName" placeholder="Enter your name" />
+            </div>
+
+            <!-- Timer Duration -->
+            <div class="settings-group">
+              <label class="settings-label">Timer Duration (minutes)</label>
+              <input type="number" class="settings-input" id="settingsTimer" value="25" min="1" max="60" />
+            </div>
+
+            <!-- Theme toggle (visual only) -->
+            <div class="settings-group">
+              <label class="settings-label">Color Theme</label>
+              <div class="theme-options">
+                <div class="theme-swatch active" style="background: #7c5cbf;" onclick="setTheme(this, '#7c5cbf', '#ede9f8')" title="Purple (default)"></div>
+                <div class="theme-swatch" style="background: #4a90d9;" onclick="setTheme(this, '#4a90d9', '#e8f1fb')" title="Blue"></div>
+                <div class="theme-swatch" style="background: #2db89a;" onclick="setTheme(this, '#2db89a', '#e4f7f3')" title="Teal"></div>
+                <div class="theme-swatch" style="background: #e06b8b;" onclick="setTheme(this, '#e06b8b', '#fce9ef')" title="Pink"></div>
+              </div>
+            </div>
+
+            <button class="btn-save" onclick="saveSettings()">💾 Save Settings</button>
+            <p class="save-msg" id="saveMsg"></p>
+          </div>
+        </div>
+      </section>
+      <!-- END SETTINGS PAGE -->
+
+    </div>
+    <!-- END MAIN CONTAINER -->
+
+  </div>
+  <!-- END WRAPPER -->
+
+
+  <!-- ===================== ADD TASK MODAL ===================== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>➕ Add New Task</h2>
+        <button class="modal-close" onclick="closeAddModal()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Subject *</label>
+        <input type="text" id="inputSubject" placeholder="e.g. Mathematics" />
+      </div>
+      <div class="form-group">
+        <label>Topic *</label>
+        <input type="text" id="inputTopic" placeholder="e.g. Calculus Chapter 3" />
+      </div>
+      <div class="form-group">
+        <label>Date *</label>
+        <input type="date" id="inputDate" />
+      </div>
+      <div class="form-group">
+        <label>Priority</label>
+        <select id="inputPriority">
+          <option value="High">🔴 High</option>
+          <option value="Medium" selected>🟡 Medium</option>
+          <option value="Low">🟢 Low</option>
+        </select>
+      </div>
+
+      <p class="error-msg" id="formError"></p>
+      <button class="btn-submit" onclick="addTask()">Add Task</button>
+    </div>
+  </div>
+  <!-- END MODAL -->
+
+
+  <!-- Our JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
